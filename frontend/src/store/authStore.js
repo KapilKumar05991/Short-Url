@@ -1,0 +1,28 @@
+import { create } from 'zustand'
+import axios from '../lib/axios'
+
+
+const useAuthStore = create((set) => ({
+  user: null,
+  isLoading: false,
+  error: null,
+  logout: () => {
+    set({ user: null, isLoading: false, error: null })
+    localStorage.clear()
+  },
+  authenticate: async () => {
+    try {
+      set({ isLoading: true })
+      const res = await axios.get('auth/me', {
+        headers: {
+          Authorization: `Berear ${localStorage.getItem('jwttoken')}`
+        }
+      });
+      set({ user: res.data.user, error:null, isLoading: false })
+    } catch (error) {
+      set({ error: error.response.data, user: null, isLoading: false })
+    }
+  },
+}))
+
+export default useAuthStore
