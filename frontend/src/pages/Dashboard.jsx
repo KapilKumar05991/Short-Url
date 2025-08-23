@@ -12,7 +12,12 @@ const api_url = import.meta.env.VITE_API_URL
 function Dashboard() {
     const { user, authenticate, error } = useAuthStore(state => state)
     const [urls, setUrls] = useState([])
+    const navigate = useNavigate()
     useEffect(() => {
+        const token = localStorage.getItem('jwttoken')
+        if (!token) {
+            navigate('/')
+        }
         authenticate()
         fetchUserUrls()
     }, [])
@@ -28,7 +33,7 @@ function Dashboard() {
             fetchUserUrls()
             toast.info(res.data)
         } catch (error) {
-            const msg = error.status ? error.response.data: error.message
+            const msg = error.status ? error.response.data : error.message
             toast.info(`${msg}`);
         }
     }
@@ -55,7 +60,7 @@ function Dashboard() {
     if (!user && !error) {
         return (
             <div className="h-screen flex items-center justify-center">
-                <h1 className="text-2xl text-center"><Loader className="inline mb-1 animate-spin" size={30}/> Loading</h1>
+                <h1 className="text-2xl text-center"><Loader className="inline mb-1 animate-spin" size={30} /> Loading</h1>
             </div>
         )
     }

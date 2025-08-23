@@ -20,9 +20,9 @@ function Signup() {
         try {
             setIsLoading(true)
             const res = await axios.post('/auth/register', {
-                name: inputs.Name,
-                email: inputs.Email,
-                password: inputs.Password
+                name: inputs.Name.trim(),
+                email: inputs.Email.trim().toLowerCase(),
+                password: inputs.Password.trim()
             })
             const token = res.data.token
             localStorage.setItem('jwttoken', token)

@@ -20,8 +20,10 @@ const useAuthStore = create((set) => ({
       });
       set({ user: res.data.user, error:null, isLoading: false })
     } catch (error) {
+      console.log(error)
       const msg = error.status ? error.response.data: error.message
       set({ error: msg, user: null, isLoading: false })
+      localStorage.clear()
     }
   },
 }))

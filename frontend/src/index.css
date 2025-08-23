@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 @theme {
- --font-Nata: "Nata Sans", sans-serif;
+  --font-Nata: "Nata Sans", sans-serif;
 }
 
 :root {
@@ -13,18 +13,9 @@
   color-scheme: light dark;
   color: #dcdcdd;
   background-color: #265e93;
-
+  scroll-behavior: smooth;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
 }

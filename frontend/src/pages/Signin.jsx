@@ -18,8 +18,8 @@ function Signin() {
         try {
             setIsLoading(true)
             const res = await axios.post('/auth/login', {
-                email: inputs.Email,
-                password: inputs.Password
+                email: inputs.Email.trim().toLowerCase(),
+                password: inputs.Password.trim()
             })
             const token = res.data.token
             localStorage.setItem('jwttoken', token)
