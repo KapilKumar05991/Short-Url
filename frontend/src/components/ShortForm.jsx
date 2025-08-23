@@ -41,7 +41,8 @@ function ShortForm() {
             setShortUrl(`${api_url}/short/${res.data.shortId}`)
             toast.info('Created!')
         } catch (error) {
-            toast.info(error.message)
+           const msg = error.status ? error.response.data: error.message
+            toast.info(`${msg}`);
         } finally {
             setIsLoading(false)
         }
@@ -52,7 +53,7 @@ function ShortForm() {
     }
     return (
         <div className="max-w-full flex flex-col items-center justify-center">
-            <h1 className="text-2xl my-2 sm:text-3xl font-semibold">Short Urls Here</h1>
+            <h1 className="my-2 text-3xl font-semibold">Short Urls Here</h1>
             <form onSubmit={handleSubmit} className="w-full md:max-w-lg rounded-md p-4 bg-white/10 flex flex-col">
                 <Input name="URL" placeholder={"http://myfavouratewebsite.com"} value={inputs.URL} onChange={handleChange} />
                 <Input name="Expire" required={false} type="datetime-local" value={inputs.Expire} onChange={handleChange} />

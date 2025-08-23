@@ -20,7 +20,8 @@ const useAuthStore = create((set) => ({
       });
       set({ user: res.data.user, error:null, isLoading: false })
     } catch (error) {
-      set({ error: error.response.data, user: null, isLoading: false })
+      const msg = error.status ? error.response.data: error.message
+      set({ error: msg, user: null, isLoading: false })
     }
   },
 }))

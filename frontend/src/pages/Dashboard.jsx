@@ -1,4 +1,4 @@
-import { BadgeCheck, Link as LinkIcon, RefreshCcw, Trash, Wrench } from "lucide-react"
+import { BadgeCheck, Link as LinkIcon, Loader, RefreshCcw, Trash, Wrench } from "lucide-react"
 import ShortForm from "../components/ShortForm"
 import Button from "../components/Button"
 import useAuthStore from "../store/authStore"
@@ -28,7 +28,8 @@ function Dashboard() {
             fetchUserUrls()
             toast.info(res.data)
         } catch (error) {
-            toast.info(error.message)
+            const msg = error.status ? error.response.data: error.message
+            toast.info(`${msg}`);
         }
     }
     async function fetchUserUrls() {
@@ -39,7 +40,6 @@ function Dashboard() {
                 }
             })
             setUrls(res.data.urls)
-            toast.info('Urls updated!')
         } catch (error) {
             toast.info(error.message)
         }
@@ -47,15 +47,15 @@ function Dashboard() {
     if (error) {
         return (
             <div className="h-screen flex items-center justify-center">
-                <h1 className="text-2xl"><Wrench className='inline' size={20} /> Error 400: Something Went Wrong </h1>
+                <h1 className="text-2xl text-center"><Wrench className='inline' size={20} /> Error 400: Something Went Wrong! Try <Link className="underline text-blue-400" to={'/login'}>Login</Link> Again </h1>
             </div>
         )
     }
 
-    if (!user) {
+    if (!user && !error) {
         return (
             <div className="h-screen flex items-center justify-center">
-                <h1 className="text-2xl"><Wrench className='inline' size={20} /> Error 403: Login Required!! <Link to={'/login'} className="text-xl underline">Login now</Link></h1>
+                <h1 className="text-2xl text-center"><Loader className="inline mb-1 animate-spin" size={30}/> Loading</h1>
             </div>
         )
     }

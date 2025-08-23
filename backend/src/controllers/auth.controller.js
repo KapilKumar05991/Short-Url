@@ -51,15 +51,15 @@ async function login(req, res) {
     const { email, password } = req.body
     const result = loginSchema.safeParse({ email, password })
     if (!result.success) {
-        return res.status(403).send("Invalid Creadentials")
+        return res.status(403).send("Password is too short!!")
     }
     const user = await User.findOne({ email: email })
     if (!user) {
         return res.status(404).send('User not found')
     }
 
-    const isMatch = user.comparePassword(password)
-
+    const isMatch = await user.comparePassword(password)
+    
     if (!isMatch) {
         return res.status(400).send('Password is incorrect')
     }

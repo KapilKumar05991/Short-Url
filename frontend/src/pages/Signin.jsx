@@ -29,7 +29,8 @@ function Signin() {
             }, [1000])
 
         } catch (error) {
-            toast.info(`${error.response.data}`);
+            const msg = error.status ? error.response.data: error.message
+            toast.info(`${msg}`);
         } finally {
             setIsLoading(false)
         }
@@ -39,7 +40,7 @@ function Signin() {
     }
     return (
         <div className="h-screen flex flex-col items-center justify-center">
-            <h1 className="text-2xl my-2 sm:text-3xl font-semibold">ShortUrl Login</h1>
+            <h1 className="my-2 text-3xl font-semibold">ShortUrl Login</h1>
             <form onSubmit={handleSubmit} className="md:min-w-lg rounded-md p-4 bg-white/10 flex flex-col">
                 <Input name="Email" placeholder={"Jhondoe@gmail.com"} value={inputs.Email} onChange={handleChange} />
                 <Input name="Password" type="password" placeholder={"password"} value={inputs.Password} onChange={handleChange} />
